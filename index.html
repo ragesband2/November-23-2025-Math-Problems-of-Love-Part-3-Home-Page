@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Problems of Love Part 3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6b9d;
+            --secondary-color: #c44569;
+            --accent-color: #f8b500;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --glow-color: rgba(255, 107, 157, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+        }
+
+        .voice-toggle {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .voice-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .voice-toggle.active {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* Navigation Styles */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .theme-btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--light-color);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .theme-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .theme-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Main Content Styles */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .question-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .question-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            flex-grow: 1;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .question-text.speakable:hover {
+            color: var(--primary-color);
+        }
+
+        .question-text.speakable::after {
+            content: '\f130';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-left: 0.5rem;
+            opacity: 0.6;
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .choice {
+            background-color: var(--light-color);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice:hover {
+            background-color: rgba(255, 107, 157, 0.1);
+        }
+
+        .choice.selected {
+            background-color: rgba(255, 107, 157, 0.2);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .choice-letter {
+            font-weight: bold;
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .explanation {
+            background-color: rgba(255, 107, 157, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        /* Theme Specific Styles */
+        .theme-interactive-portfolio {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .theme-saas-landing {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .theme-parallax {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .theme-dashboard {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+
+        .theme-3d-showcase {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .theme-webgl-particles {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+        }
+
+        .theme-chatbot {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: var(--dark-color);
+        }
+
+        .theme-whiteboard {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: var(--dark-color);
+        }
+
+        .theme-audio-visual {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: var(--dark-color);
+        }
+
+        .theme-ecommerce {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            color: var(--dark-color);
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animation Classes */
+        .glow {
+            animation: glow 2s ease infinite;
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px var(--glow-color);
+            }
+            50% {
+                box-shadow: 0 0 20px var(--glow-color), 0 0 30px var(--glow-color);
+            }
+            100% {
+                box-shadow: 0 0 5px var(--glow-color);
+            }
+        }
+
+        .hue-saturation {
+            animation: hueSaturation 2s ease infinite;
+        }
+
+        @keyframes hueSaturation {
+            0% {
+                filter: hue-rotate(0deg) saturate(100%);
+            }
+            50% {
+                filter: hue-rotate(180deg) saturate(120%);
+            }
+            100% {
+                filter: hue-rotate(360deg) saturate(100%);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .theme-selector {
+                justify-content: center;
+            }
+
+            .choices {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .spinner-container.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 107, 157, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div class="spinner-container" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                Math Problems of Love Part 3
+            </div>
+            <button class="voice-toggle" id="voiceToggle">
+                <i class="fas fa-volume-up"></i> Voice: ON
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="theme-selector">
+                <button class="theme-btn active" data-theme="default">Default</button>
+                <button class="theme-btn" data-theme="interactive-portfolio">Interactive Portfolio</button>
+                <button class="theme-btn" data-theme="saas-landing">SaaS Landing</button>
+                <button class="theme-btn" data-theme="parallax">Parallax Scrolling</button>
+                <button class="theme-btn" data-theme="dashboard">Data Dashboard</button>
+                <button class="theme-btn" data-theme="3d-showcase">3D Product Showcase</button>
+                <button class="theme-btn" data-theme="webgl-particles">WebGL Particles</button>
+                <button class="theme-btn" data-theme="chatbot">AI Chatbot</button>
+                <button class="theme-btn" data-theme="whiteboard">Online Whiteboard</button>
+                <button class="theme-btn" data-theme="audio-visual">Audio-Visual Experience</button>
+                <button class="theme-btn" data-theme="ecommerce">E-commerce</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Question 1 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">1</div>
+                <div class="question-text speakable" data-text="Kapag ikaw ay nahirapan sa setup ng rebound relationship sa ex mo. Ano gagawin mo. ~ red flag">
+                    Kapag ikaw ay nahirapan sa setup ng rebound relationship sa ex mo. Ano gagawin mo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Hintayin sila magbreak bago maging kayo.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Ako makikipagbreak hanap ako iba.
+                </div>
+            </div>
+            <div class="explanation">
+                May mas better pa dyan wag ka umasa sa wala. Sila na ng ex mo. Palayain mo sila.
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">2</div>
+                <div class="question-text speakable" data-text="Kapag siya nakipagbreak kasi utak mapurol, 50/50 walang nararamdaman sayo. Ano gagawin mo. ~ red flag">
+                    Kapag siya nakipagbreak kasi utak mapurol, 50/50 walang nararamdaman sayo. Ano gagawin mo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Sya nakipagbreak ginawa tayong tanga sa puso at isip nya.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Nakipagbreak ako kasi sya tanga puso utak kasalanan nya nayan.
+                </div>
+            </div>
+            <div class="explanation">
+                Ulitin nya break hanap ako iba magdusa siya. Kaya ko naman mabuhay ng wala siya. Dadami ex nya.
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">3</div>
+                <div class="question-text speakable" data-text="Kapag nalaman mo na ang mga ex mo ay nabuntis nina third party. Magmamakaawa ka bang balikan si ex o hindi na. ~ red flag">
+                    Kapag nalaman mo na ang mga ex mo ay nabuntis nina third party. Magmamakaawa ka bang balikan si ex o hindi na. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Ang tanga, hindi ako ama niyan. Ama yan ni ex na may third party.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Magmakaawa siya. At maglumpasay marami akong nanay. Magselos si ex na may third party. Tapos na ang aming relasyon. Hindi ko na mahal si ex parti hindi ko mahal anak natin. Hindi ako ama sya tanga hindi ako.
+                </div>
+            </div>
+            <div class="explanation">
+                Magmakaawa siya. At maglumpasay marami akong nanay. Magselos si ex na may third party. Tapos na ang aming relasyon. Hindi ko na mahal si ex parti hindi ko mahal anak natin. Hindi ako ama sya tanga hindi ako.
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">4</div>
+                <div class="question-text speakable" data-text="Kapag nalaman ng ex mo marami kang jowa at marami kang kabit dahil sa bisto ng close relationship. Ano gagawin mo. ~ red flag">
+                    Kapag nalaman ng ex mo marami kang jowa at marami kang kabit dahil sa bisto ng close relationship. Ano gagawin mo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Kung hindi ako aalis at aayaw. Gagawin nila akong tanga ng mga adultery.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Alis ako tanga sila hindi ko sila mahal. Hanap nalang ako ng mas better sa mga exes ko.
+                </div>
+            </div>
+            <div class="explanation">
+                Tanggapin na kasalanan nila yun. Kung selosa sila. Move on nalang. Open relationships online. Wag mong subukan close relationship. Katangahan kasi may iba nayan.
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">5</div>
+                <div class="question-text speakable" data-text="Kapag sila walang gusto sakin. At hindi nila tayo mahal. Sang online dating ka magiging masaya. ~ red flag">
+                    Kapag sila walang gusto sakin. At hindi nila tayo mahal. Sang online dating ka magiging masaya. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Close relationship, madugo pati f2f online.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Open relationships online lahat safe.
+                </div>
+            </div>
+            <div class="explanation">
+                Open relationships nalang lahat ng may gusto sayo walang sabit. At lahat sila loyal na.
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">6</div>
+                <div class="question-text speakable" data-text="Yung mga exes mo na ginawa ka nilang tanga kasi bisto may sabit na sila. Gawin mo silang tanga kasi kasal na mga exes mo o hindi. ~ red flag">
+                    Yung mga exes mo na ginawa ka nilang tanga kasi bisto may sabit na sila. Gawin mo silang tanga kasi kasal na mga exes mo o hindi. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Gawin silang tanga adultery nayan.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Tanga sila mangalahati si concubinage sa ere.
+                </div>
+            </div>
+            <div class="explanation">
+                Kapag bisto paramihin natin mga jowas natin. Kapag gusto gusto pag-ayaw palitan. Pagbusted at bisto iwan nayan maling tao yan. Ang mga bagong tao ay dadami ang mga kabit.
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">7</div>
+                <div class="question-text speakable" data-text="Kapag binusted ka ng una hanggang huling pag-ibig mo. Dadamihin mo ba ang mga jowas mo o hindi. ~ red flag">
+                    Kapag binusted ka ng una hanggang huling pag-ibig mo. Dadamihin mo ba ang mga jowas mo o hindi. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Kapag inulit mo pa ang 1 is to 1. Tanga ka na. Hindi ka nila mahal. Dadami lang mga adultery mo.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Palayain ang mga adultery. Sa open relationships utak para wasakin ang puso ng mga adultery na nang-iwan sa ere.
+                </div>
+            </div>
+            <div class="explanation">
+                Dahil dito kapag sila bumalik ang adultery makikipagbreak nako dyan. Loyal ako mangabit hindi isa marami masaya.
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">8</div>
+                <div class="question-text speakable" data-text="Hindi ko masosolo si ex kasi may iba nayan. ~ red flag">
+                    Hindi ko masosolo si ex kasi may iba nayan. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Hindi hihiwalayan at aayawan.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Hiwalayan at ayawan yan.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kapag dumami mga kabit natin masosolo ko silang lahat. Si ex na nangalunya ayawan na.
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">9</div>
+                <div class="question-text speakable" data-text="Maraming may gusto sayo. Sasagutin mo ba sila ng oo o hindi. ~ red flag">
+                    Maraming may gusto sayo. Sasagutin mo ba sila ng oo o hindi. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Kapag ayaw nila tanga tayong lahat.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Oo nalang taken sila sakin.
+                </div>
+            </div>
+            <div class="explanation">
+                Kapag may natira walang sabit.
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">10</div>
+                <div class="question-text speakable" data-text="Kung ayaw nya na sa 1 is to 1. ~ red flag">
+                    Kung ayaw nya na sa 1 is to 1. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Hindi ka aalis may iba nayan.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Alis ka na wag kang magpapahuli.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kapag sya nanlalaki kami ay mambababae habambuhay.
+            </div>
+        </div>
+
+        <!-- Question 11 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">11</div>
+                <div class="question-text speakable" data-text="Ayaw mo na ba kaibigan ang friendzones na hindi mo naman jowas. Pero taken na sila sa kabila. ~ red flag">
+                    Ayaw mo na ba kaibigan ang friendzones na hindi mo naman jowas. Pero taken na sila sa kabila. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Madugo hirap kang kaibiganin may iba nayan e.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Jowain ko sila para walang pagsisisi sa huli. Para kapag may bagong dumating loyal sila sayo.
+                </div>
+            </div>
+            <div class="explanation">
+                Jowain silang lahat. Nakakasira ang friendship sa relationship. Wag kang magpapahuli. Hanap ka na ng walang sabit.
+            </div>
+        </div>
+
+        <!-- Question 12 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">12</div>
+                <div class="question-text speakable" data-text="Kung hindi ko sya papalayain kasi may sabit nay sya sa iba ano gagawin mo. ~ red flag">
+                    Kung hindi ko sya papalayain kasi may sabit nay sya sa iba ano gagawin mo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Magpapahuli ako sa rant ng ex ko na may third party na.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Alis ka na doon. Maling tayo yan.
+                </div>
+            </div>
+            <div class="explanation">
+                Hanap ka ng maraming jowas lahat single ay safe. Pero kung taken na siya. Huwag na sya mahalin katangahan nayan.
+            </div>
+        </div>
+
+        <!-- Question 13 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">13</div>
+                <div class="question-text speakable" data-text="Ginawa ka ng tanga. Babalikan mo pa ba ang no contact rule kahit magkita pa kayo ng ex mo. ~ red flag">
+                    Ginawa ka ng tanga. Babalikan mo pa ba ang no contact rule kahit magkita pa kayo ng ex mo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Kapag hindi inisnab dadami si adultery.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Kapag iniisnab si ex marami nakong mga kabit.
+                </div>
+            </div>
+            <div class="explanation">
+                Past na pala yun. Iwan let go pass. Marami nakong mga jowas.
+            </div>
+        </div>
+
+        <!-- Question 14 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">14</div>
+                <div class="question-text speakable" data-text="Ayaw, cheat pero gusto bumalik. ~ red flag">
+                    Ayaw, cheat pero gusto bumalik. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Wag balikan uulitin lang niya break hindi move on.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Break natin sya walang forever sa tanga tulad niya.
+                </div>
+            </div>
+            <div class="explanation">
+                Kapag ginawa na tayong tanga in the first place marami nakong jowas iwan na at hiwalayan na mga adultery.
+            </div>
+        </div>
+
+        <!-- Question 15 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">15</div>
+                <div class="question-text speakable" data-text="Iniistalk ka pa rin ng ex mo kahit may rebound ka na. Kokontakin mo pa ba o hindi na. ~ red flag">
+                    Iniistalk ka pa rin ng ex mo kahit may rebound ka na. Kokontakin mo pa ba o hindi na. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Ayaw ko na pero madadamay bago ko e.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Wag kontakin si ex mambabae na tayo. Para si ex tanga kakaayos walang mapapala dun.
+                </div>
+            </div>
+            <div class="explanation">
+                Kung ayaw ni ex ng open relationships. Mambabae nalang tayo habambuhay. Para kapag si ex nabisto ng agawan copy paste kasalanan niya nayan. At tanggapin yung katangahang pagsuko niya sa atin doon in past.
+            </div>
+        </div>
+
+        <!-- Question 16 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">16</div>
+                <div class="question-text speakable" data-text="Ayaw nya masolo ako. Ghosting lang. ~ red flag">
+                    Ayaw nya masolo ako. Ghosting lang. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Tapos na sya. Magsolo siya mag-isa.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> May third party si ex jowain ko sila sa iba.
+                </div>
+            </div>
+            <div class="explanation">
+                Kung masosolo ko sila. Si ex nagmumukmok kawawa siya. Desisyon niya maging tanga. Hindi ko mahal si ex na nagselos. Mambababae nako habambuhay.
+            </div>
+        </div>
+
+        <!-- Question 17 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">17</div>
+                <div class="question-text speakable" data-text="Gusto niya maging single habambuhay ano gagawin mo. ~ red flag">
+                    Gusto niya maging single habambuhay ano gagawin mo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Dadami adultery nya kung babalikan mo si ex.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Damihin mo mga kabit mo yun utos niya.
+                </div>
+            </div>
+            <div class="explanation">
+                Kapag kausap sila hindi sila single safe sila sakin wala silang iba. Para hindi sila maging tanga.
+            </div>
+        </div>
+
+        <!-- Question 18 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">18</div>
+                <div class="question-text speakable" data-text="Ayaw nya na nga sayo. Hindi nila tayo mahal. ~ red flag">
+                    Ayaw nya na nga sayo. Hindi nila tayo mahal. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Wag sila i-let go dadami ex natin.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Let go mga exes maraming nagmamahal sakin.
+                </div>
+            </div>
+            <div class="explanation">
+                Ang tunay na nagmamahal sila maghanap sa atin hindi si ex na may third party.
+            </div>
+        </div>
+
+        <!-- Question 19 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">19</div>
+                <div class="question-text speakable" data-text="Nanlalaki na sila sa atin. ~ red flag">
+                    Nanlalaki na sila sa atin. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Hindi mambabae maling tao na nga yan e.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Wag patulan mga exes mambabae tayo habambuhay.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kapag sina ex nalito sa love. Sila tanga hindi tayo. Marami akong jowas panalo.
+            </div>
+        </div>
+
+        <!-- Question 20 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">20</div>
+                <div class="question-text speakable" data-text="Nag-away sila ng third party sa ex mo. At hindi parin siya nakakamove on sayo. Ano gagawin mo. ~ red flag">
+                    Nag-away sila ng third party sa ex mo. At hindi parin siya nakakamove on sayo. Ano gagawin mo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Babalikan ko pa ba kahit may iba na.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Bahala sila mag-away problema nila yun. Siya tanga hindi tayo.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kung goal ni ex makipagbalikan kasi may sabit na. Hanap ka iba. Manigas si ex na may third party. Sira utak nya.
+            </div>
+        </div>
+
+        <!-- Question 21 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">21</div>
+                <div class="question-text speakable" data-text="Nagalit si third party sa ex kasi mahal pa niya ako kahit ayaw nya na. ~ red flag">
+                    Nagalit si third party sa ex kasi mahal pa niya ako kahit ayaw nya na. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Sya nakipagbreak babalika mo pa.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Ako makikipagbreak tanggapin nya na masaya nako sa mga jowas ko. Magselos sya.
+                </div>
+            </div>
+            <div class="explanation">
+                Mahalin nya sarili nya. Katangahan kung babalik ulit yung break. May iba na sya. Dadamihin ko mga kabit ko. Hindi ko mahal si ex. Masaya ako sa maraming kabit.
+            </div>
+        </div>
+
+        <!-- Question 22 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">22</div>
+                <div class="question-text speakable" data-text="Marami ang may gustong manligaw sayo. Pwede ba yun. ~ red flag">
+                    Marami ang may gustong manligaw sayo. Pwede ba yun. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Kapag ako nag-oo tanga sila kasi dapat may iba nayan. Nanlalaki setup at blind date ang lahat.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Sila magdecide magcommit dahil ang the one sila yun hindi ako.
+                </div>
+            </div>
+            <div class="explanation">
+                Sila dapat ang mag first move. Para kapag risky na sila magiging loyal bago ko ibigay ang totoong nararamdaman ko sa kanila.
+            </div>
+        </div>
+
+        <!-- Question 23 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">23</div>
+                <div class="question-text speakable" data-text="Kung hindi liligawin or hindi mo i-aaccept ang panliligaw para lahat sila maging kayo ano gagawin mo. ~ red flag">
+                    Kung hindi liligawin or hindi mo i-aaccept ang panliligaw para lahat sila maging kayo ano gagawin mo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Single habambuhay lahat ng exes mong taken reject ka nila.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Sagutin mo sila ng oo sila na.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kapag sila na yung the one. Hindi ka magiging single habambuhay. Sayo na lahat edi walang sabit.
+            </div>
+        </div>
+
+        <!-- Question 24 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">24</div>
+                <div class="question-text speakable" data-text="Binused ka ng mga ex mo. Anong gagawin mo. ~ red flag">
+                    Binused ka ng mga ex mo. Anong gagawin mo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Nanlalaki sila walang better kay ex.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Mambabae tayo hanapin silang lahat.
+                </div>
+            </div>
+            <div class="explanation">
+                Dahil ang tamang tao dadami jowas lahat sila oo kasi kung hindi ang sagot sila tanga hindi tayo.
+            </div>
+        </div>
+
+        <!-- Question 25 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">25</div>
+                <div class="question-text speakable" data-text="Kelan mo sya papakawalan. ~ red flag">
+                    Kelan mo sya papakawalan. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> May iba nayan.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Hanap ako iba.
+                </div>
+            </div>
+            <div class="explanation">
+                Para pagpinakawalan ko sya atlis natauhan ako nagtagal ako mga jowas ko hindi na kayna ex.
+            </div>
+        </div>
+
+        <!-- Question 26 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">26</div>
+                <div class="question-text speakable" data-text="Gusto makipagbalikan kahit ayaw nya na. ~ red flag">
+                    Gusto makipagbalikan kahit ayaw nya na. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Habulin mo may iba na yan.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Wag balikan para hindi tanga.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kapag sya nanlalaki mambabae tayo habambuhay.
+            </div>
+        </div>
+
+        <!-- Question 27 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">27</div>
+                <div class="question-text speakable" data-text="Nakamove on na siya sayo. ~ red flag">
+                    Nakamove on na siya sayo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Dadami yung manlalalaki kay ex.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Damihin ko mga kabit ko.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kapag ako nakamove on na. Maraming jowas lahat akin.
+            </div>
+        </div>
+
+        <!-- Question 28 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">28</div>
+                <div class="question-text speakable" data-text="Ayaw nila more than friends. ~ red flag">
+                    Ayaw nila more than friends. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Dadami sabit nila.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Tanga sila isa-isa.
+                </div>
+            </div>
+            <div class="explanation">
+                Kung makikipagkaibigan ka sa mga babae. Jowain mo sila. Para hindi sila maging tanga.
+            </div>
+        </div>
+
+        <!-- Question 29 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">29</div>
+                <div class="question-text speakable" data-text="Ayaw nila ako pakasalan. ~ red flag">
+                    Ayaw nila ako pakasalan. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Hindi move on ayaw nila e.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Kasal sa puso.
+                </div>
+            </div>
+            <div class="explanation">
+                Mahal ko sila walang sabit walang break para hindi sila tanga.
+            </div>
+        </div>
+
+        <!-- Question 30 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">30</div>
+                <div class="question-text speakable" data-text="Pano maging masaya. ~ red flag">
+                    Pano maging masaya. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Dadami ex mo na may third party.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Masaya nako sa maraming jowa.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kapag hindi na masaya si ex sa atin sila tanga damihin ko mga jowas ko.
+            </div>
+        </div>
+
+        <!-- Question 31 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">31</div>
+                <div class="question-text speakable" data-text="Hindi siya tatagal sayo. ~ red flag">
+                    Hindi siya tatagal sayo. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Dadami ex mo kung patatagalin mo pa.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Damihin mo mga kabit mo para tumagal sila sayo.
+                </div>
+            </div>
+            <div class="explanation">
+                Dadami ang tatagal sayo iwan si ex para marami ka nang kabit sa huli.
+            </div>
+        </div>
+
+        <!-- Question 32 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">32</div>
+                <div class="question-text speakable" data-text="Pagod na syang mahalin ka pabalik. ~ red flag">
+                    Pagod na syang mahalin ka pabalik. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Ang tunay na nagmamahal nagiging tanga.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Ang tunay na nagmamahal ay dumadami.
+                </div>
+            </div>
+            <div class="explanation">
+                Kapag si ex nag-away sila ng third party ko. Marami nakong mga kabit. Basta iwan lang si ex ng tuluyan.
+            </div>
+        </div>
+
+        <!-- Question 33 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">33</div>
+                <div class="question-text speakable" data-text="Pinalitan ka na. ~ red flag">
+                    Pinalitan ka na. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Wag mo akong palitan katangahan yan.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> May iba pa naman diyan palitan nayan.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kapag si ex bumalik awat na. Madali sya palitan kung utak durog pusuan mga loyal na kabit.
+            </div>
+        </div>
+
+        <!-- Question 34 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">34</div>
+                <div class="question-text speakable" data-text="Nagsawa na sya. ~ red flag">
+                    Nagsawa na sya. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Hindi ako nagsawa may iba nayan.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Nagsawa ako madali ko sya i-let go.
+                </div>
+            </div>
+            <div class="explanation">
+                Rational thinking kung ayaw mo ipagpatuloy. Iwan kita marami akong kabit. Si ex tanga hindi ako.
+            </div>
+        </div>
+
+        <!-- Question 35 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">35</div>
+                <div class="question-text speakable" data-text="Naghintay sa wala at sa huling pagkikita. Ganun parin walang pinagbago. ~ red flag">
+                    Naghintay sa wala at sa huling pagkikita. Ganun parin walang pinagbago. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Naghintay ako sa pagiging tanga.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> May iba nayan wala kang mapapala diyan.
+                </div>
+            </div>
+            <div class="explanation">
+                Ang tunay na nagmamahal ay naghihintay at nagpapadami ng mga kabit para iwan si ex. Edi move on utak para dumami jowas basic math.
+            </div>
+        </div>
+
+        <!-- Question 36 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">36</div>
+                <div class="question-text speakable" data-text="Nahulog na loob ni ex mo sa iba. ~ red flag">
+                    Nahulog na loob ni ex mo sa iba. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Nagcheat na sya wag kang tanga.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Cheat ka narin magdusa sya.
+                </div>
+            </div>
+            <div class="explanation">
+                Para kapag nakarating ito kayna third wheel nya. Sira na relasyon namin kaagad. Kapag nabisto si ex ako parin kahit may iba sya. Si third party na tatapos sa kanya. Siya tanga tapos na kami kasi marami nakong kabit.
+            </div>
+        </div>
+
+        <!-- Question 37 -->
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">37</div>
+                <div class="question-text speakable" data-text="Magpa-DNA test tayo huli ka na. ~ red flag">
+                    Magpa-DNA test tayo huli ka na. ~ red flag
+                </div>
+            </div>
+            <div class="choices">
+                <div class="choice" data-choice="a">
+                    <span class="choice-letter">a.</span> Hindi ko anak yan e.
+                </div>
+                <div class="choice" data-choice="b">
+                    <span class="choice-letter">b.</span> Anak yan ni third party e tapos na tayo.
+                </div>
+            </div>
+            <div class="explanation">
+                Leave them alone damihin ko mga nanay ko sa kanila basta no boyfriend since birth.
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Math Problems of Love</h3>
+                <p>An interactive guide to navigating complex relationship scenarios with mathematical precision.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Math Problems of Love Part 3. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Voice toggle functionality
+            const voiceToggle = document.getElementById('voiceToggle');
+            let voiceEnabled = true;
+
+            voiceToggle.addEventListener('click', function() {
+                voiceEnabled = !voiceEnabled;
+                if (voiceEnabled) {
+                    voiceToggle.classList.add('active');
+                    voiceToggle.innerHTML = '<i class="fas fa-volume-up"></i> Voice: ON';
+                } else {
+                    voiceToggle.classList.remove('active');
+                    voiceToggle.innerHTML = '<i class="fas fa-volume-mute"></i> Voice: OFF';
+                }
+            });
+
+            // Theme selector functionality
+            const themeButtons = document.querySelectorAll('.theme-btn');
+            const body = document.body;
+
+            themeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    themeButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Remove all theme classes
+                    body.className = '';
+                    
+                    // Apply selected theme
+                    const theme = this.getAttribute('data-theme');
+                    if (theme !== 'default') {
+                        body.classList.add(`theme-${theme}`);
+                    }
+                    
+                    // Apply special effects
+                    if (theme === 'webgl-particles' || theme === 'audio-visual') {
+                        document.querySelectorAll('.question-container').forEach(container => {
+                            container.classList.add('glow');
+                        });
+                    } else {
+                        document.querySelectorAll('.question-container').forEach(container => {
+                            container.classList.remove('glow');
+                        });
+                    }
+                    
+                    if (theme === 'parallax' || theme === '3d-showcase') {
+                        document.querySelectorAll('.question-container').forEach(container => {
+                            container.classList.add('hue-saturation');
+                        });
+                    } else {
+                        document.querySelectorAll('.question-container').forEach(container => {
+                            container.classList.remove('hue-saturation');
+                        });
+                    }
+                });
+            });
+
+            // Text-to-speech functionality
+            const speakableElements = document.querySelectorAll('.speakable');
+            
+            speakableElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    if (voiceEnabled) {
+                        const text = this.getAttribute('data-text');
+                        speakText(text);
+                    }
+                });
+            });
+
+            // Choice selection functionality
+            const choices = document.querySelectorAll('.choice');
+            
+            choices.forEach(choice => {
+                choice.addEventListener('click', function() {
+                    // Remove selected class from all choices in the same question
+                    const parentContainer = this.closest('.question-container');
+                    parentContainer.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+                    
+                    // Add selected class to clicked choice
+                    this.classList.add('selected');
+                    
+                    // Show explanation
+                    const explanation = parentContainer.querySelector('.explanation');
+                    explanation.classList.add('show');
+                    
+                    // Speak the choice if voice is enabled
+                    if (voiceEnabled) {
+                        const choiceText = this.textContent;
+                        speakText(choiceText);
+                        
+                        // Speak the explanation after a short delay
+                        setTimeout(() => {
+                            speakText(explanation.textContent);
+                        }, 2000);
+                    }
+                });
+            });
+
+            // Function to speak text using Web Speech API
+            function speakText(text) {
+                if ('speechSynthesis' in window && voiceEnabled) {
+                    // Cancel any ongoing speech
+                    window.speechSynthesis.cancel();
+                    
+                    // Create a new speech synthesis utterance
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    
+                    // Set voice properties
+                    utterance.rate = 0.9; // Slightly slower than normal
+                    utterance.pitch = 1.0; // Normal pitch
+                    utterance.volume = 1.0; // Full volume
+                    
+                    // Speak the text
+                    window.speechSynthesis.speak(utterance);
+                }
+            }
+
+            // Show loading spinner when switching themes
+            themeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const spinner = document.getElementById('loadingSpinner');
+                    spinner.classList.add('show');
+                    
+                    setTimeout(() => {
+                        spinner.classList.remove('show');
+                    }, 500);
+                });
+            });
+
+            // Initialize with voice enabled
+            voiceToggle.classList.add('active');
+        });
+    </script>
+</body>
+</html>
